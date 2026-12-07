@@ -29,6 +29,8 @@ jobs:
         python -m pip install --upgrade pip
         pip install pytest uv
         pip install -r test_suite/requirements.txt
+        cd frontend
+        npm ci
     - name: Starting backend
       working-directory: backend
       run: |
@@ -37,10 +39,8 @@ jobs:
     - name: Starting frontend
       working-directory: frontend
       run: |
-        cd ../frontend
         ren ".env.example" ".env"
-        npm install
-        Start-Process -FilePath "npm.cmd" -ArgumentList "run", "dev"
+        Start-Process -FilePath "npm.cmd" -ArgumentList "run", "dev", "--", "--host", "127.0.0.1", "--port", "5173", "--strictPort"
     - name: Wait for servers
       run: |
         npx --yes wait-on --timeout 60000 tcp:127.0.0.1:8000 tcp:127.0.0.1:5173
