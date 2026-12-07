@@ -3,7 +3,7 @@ import requests
 
 @pytest.mark.api
 def test_api_edit_user_error(
-        backend_url,
+    backend_url,
 ):
     # CT07
     response = requests.get(

@@ -5,8 +5,8 @@ import json
 
 @pytest.mark.api
 def test_api_edit_user(
-        backend_url,
-        with_previous_user
+    backend_url,
+    with_previous_user
 ):
     # CT08
     name = ''.join(random.choices(string.ascii_letters + string.digits, k=5))
