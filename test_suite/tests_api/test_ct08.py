@@ -9,7 +9,6 @@ def test_ct08(
         backend_url,
         with_previous_user
 ):
-    # CT08
     name = ''.join(random.choices(string.ascii_letters + string.digits, k=5))
     email = ''.join(random.choices(string.ascii_letters + string.digits, k=5)) + "@gmail.com"
     user_id = with_previous_user

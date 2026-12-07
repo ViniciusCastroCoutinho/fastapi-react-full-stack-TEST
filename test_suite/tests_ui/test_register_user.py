@@ -2,6 +2,7 @@ import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import TimeoutException
 import pytest
 import random, string
 import os
@@ -25,4 +26,10 @@ def test_register_user(driver):
     create_button.click()
 
     time.sleep(1)
-    assert driver.find_element(By.XPATH, f"//strong[contains(text(), '{name}')]"), f"Could not find user {name}"
+
+    try:
+        WebDriverWait(driver, 1).until(
+            EC.visibility_of_element_located((By.XPATH, f"//strong[contains(text(), '{name}')]"))
+        )
+    except TimeoutException:
+        raise AssertionError(f"Could not find user {name}")

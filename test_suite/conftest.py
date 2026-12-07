@@ -2,7 +2,6 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.errorhandler import NoSuchElementException
 import pytest
-import time
 import random, string
 import os
 import requests
@@ -31,9 +30,11 @@ def with_previous_user():
             url=backend_url + "/api/users/",
             json={"name": name, "email": email}
         )
-
-    # returns id of first user, or created user if no users were found
-    return response.json()[0].get("id")
+        # returns id of created user
+        return response.json().get("id")
+    else:
+        # returns id of first user
+        return response.json()[0].get("id")
 
 @pytest.fixture
 def backend_url():

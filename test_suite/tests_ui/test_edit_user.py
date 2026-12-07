@@ -1,4 +1,3 @@
-import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.errorhandler import NoSuchElementException
 from selenium.webdriver.support.ui import WebDriverWait
@@ -26,9 +25,9 @@ def test_edit_user(with_previous_user, driver):
     update_button = driver.find_element(By.CLASS_NAME, "btn-primary")
     update_button.click()
 
-    time.sleep(1)
-
-    assert user.find_element(By.XPATH, f"//strong").text == new_username, "Username wasn't updated"
+    assert WebDriverWait(user, 1).until(
+        EC.visibility_of_element_located((By.TAG_NAME, "strong"))
+    ).text == new_username, "Username wasn't updated"
 
     try:
         driver.find_element(By.XPATH, f"//strong[contains(text(), '{previous_name}')]")
