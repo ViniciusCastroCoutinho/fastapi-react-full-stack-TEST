@@ -1,0 +1,33 @@
+import time
+from selenium.webdriver.common.by import By
+from selenium.webdriver.remote.errorhandler import NoSuchElementException
+import pytest
+import random, string
+
+@pytest.mark.ui
+def test_edit_user(driver, with_previous_user):
+    user = driver.find_element(By.CLASS_NAME, "list-group-item")
+
+    previous_name = user.find_element(By.XPATH, "//strong").text
+
+    edit_button = user.find_element(By.XPATH, "//button[contains(text(), 'Edit')]")
+    edit_button.click()
+
+    name_input = driver.find_elements(By.CLASS_NAME, "form-control")[0]
+    new_username = ''.join(random.choices(string.ascii_letters + string.digits, k=5))
+
+    name_input.clear()
+    name_input.send_keys(new_username)
+
+    update_button = driver.find_element(By.CLASS_NAME, "btn-primary")
+    update_button.click()
+
+    time.sleep(1)
+
+    assert user.find_element(By.XPATH, f"//strong").text == new_username, "Username wasn't updated"
+
+    try:
+        driver.find_element(By.XPATH, f"//strong[contains(text(), '{previous_name}')]")
+        raise AssertionError("Old username was still present")
+    except NoSuchElementException:
+        pass

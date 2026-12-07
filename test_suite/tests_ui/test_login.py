@@ -1,11 +1,13 @@
 import time
 
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 import pytest
 import random, string
 
 @pytest.mark.ui
-def test_login(driver):
+def test_register_user(driver):
     driver.get("http://localhost:5173/")
 
     name_widget = driver.find_elements(By.CLASS_NAME, "form-control")[0]
@@ -23,4 +25,4 @@ def test_login(driver):
     create_button.click()
 
     time.sleep(1)
-    assert driver.find_elements(By.XPATH, f"//strong[contains(text(), '{name}')]"), f"Could not find user {name}"
+    assert driver.find_element(By.XPATH, f"//strong[contains(text(), '{name}')]"), f"Could not find user {name}"
