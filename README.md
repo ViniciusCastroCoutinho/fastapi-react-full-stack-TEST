@@ -1,3 +1,4 @@
+[![Python application](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml/badge.svg)](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml)
 # FastAPI + React + React Native: Full-Stack CRUD from Zero to Production
 
 A hands-on tutorial that teaches you the **production-grade patterns** of building full-stack applications with FastAPI (Python), React (TypeScript), and React Native (Expo). Every file is heavily commented to explain not just _what_ the code does, but _why_ it's done that way.

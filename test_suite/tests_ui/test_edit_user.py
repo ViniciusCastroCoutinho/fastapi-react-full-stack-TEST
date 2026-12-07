@@ -1,12 +1,16 @@
 import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.errorhandler import NoSuchElementException
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 import pytest
 import random, string
 
 @pytest.mark.ui
-def test_edit_user(driver, with_previous_user):
-    user = driver.find_element(By.CLASS_NAME, "list-group-item")
+def test_edit_user(with_previous_user, driver):
+    user = WebDriverWait(driver, 1).until(
+        EC.visibility_of_element_located((By.CLASS_NAME, "list-group-item"))
+    )
 
     previous_name = user.find_element(By.XPATH, "//strong").text
 

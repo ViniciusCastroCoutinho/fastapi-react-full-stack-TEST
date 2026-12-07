@@ -1,31 +1,40 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.remote.errorhandler import NoSuchElementException
 import pytest
 import time
 import random, string
+import os
+import requests
 
 @pytest.fixture
 def driver():
     driver = webdriver.Chrome()
+    driver.get(os.environ.get("FRONTEND_URL"))
     yield driver
     driver.quit()
 
 @pytest.fixture
-def with_previous_user(driver):
-    driver.get("http://localhost:5173/")
+def with_previous_user():
+    # find out whether there are users or not
+    backend_url = os.environ.get("BACKEND_URL")
+    response = requests.get(
+        url=backend_url + "/api/users/",
+    )
 
-    name_widget = driver.find_elements(By.CLASS_NAME, "form-control")[0]
-    email_widget = driver.find_elements(By.CLASS_NAME, "form-control")[1]
-    create_button = driver.find_element(By.CLASS_NAME, "btn-primary")
+    if not response.json():
+        # create a user
+        name = ''.join(random.choices(string.ascii_letters + string.digits, k=5))
+        email = ''.join(random.choices(string.ascii_letters + string.digits, k=5)) + "@gmail.com"
 
-    name = ''.join(random.choices(string.ascii_letters + string.digits, k=5))
-    name_widget.click()
-    name_widget.send_keys(name)
+        response = requests.post(
+            url=backend_url + "/api/users/",
+            json={"name": name, "email": email}
+        )
 
-    email = ''.join(random.choices(string.ascii_letters + string.digits, k=5)) + "@gmail.com"
-    email_widget.click()
-    email_widget.send_keys(email)
+    # returns id of first user, or created user if no users were found
+    return response.json()[0].get("id")
 
-    create_button.click()
-
-    time.sleep(1)
+@pytest.fixture
+def backend_url():
+    return os.environ.get("BACKEND_URL")

@@ -1,14 +1,14 @@
 import time
-
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import pytest
 import random, string
+import os
 
 @pytest.mark.ui
 def test_register_user(driver):
-    driver.get("http://localhost:5173/")
+    driver.get(os.environ.get("FRONTEND_URL"))
 
     name_widget = driver.find_elements(By.CLASS_NAME, "form-control")[0]
     email_widget = driver.find_elements(By.CLASS_NAME, "form-control")[1]
