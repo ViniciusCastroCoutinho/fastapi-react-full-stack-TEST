@@ -8,7 +8,8 @@ import random, string
 import os
 
 @pytest.mark.ui
-def test_register_user(driver):
+def test_ui_register_user(driver):
+    # CT01
     driver.get(os.environ.get("FRONTEND_URL"))
 
     name_widget = driver.find_elements(By.CLASS_NAME, "form-control")[0]

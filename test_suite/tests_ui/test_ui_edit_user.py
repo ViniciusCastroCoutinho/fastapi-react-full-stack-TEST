@@ -6,7 +6,8 @@ import pytest
 import random, string
 
 @pytest.mark.ui
-def test_edit_user(with_previous_user, driver):
+def test_ui_edit_user(with_previous_user, driver):
+    # CT08
     user = WebDriverWait(driver, 1).until(
         EC.visibility_of_element_located((By.CLASS_NAME, "list-group-item"))
     )
