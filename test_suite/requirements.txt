@@ -3,3 +3,6 @@ selenium
 requests
 pytest-env
 pytest-cov
+fastapi
+email-validator
+httpx

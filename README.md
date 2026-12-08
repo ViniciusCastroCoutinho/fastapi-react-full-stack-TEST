@@ -10,6 +10,16 @@ cd test_suite
 pip install -r requirements.txt
 ```
 
+## Testes unitários
+
+Os testes unitários verificam diretamente as funções CRUD do backend,
+sem iniciar o servidor HTTP.
+
+Para executar somente os testes unitários:
+
+```bash
+pytest -m unit
+
 ## Backend e Frontend
 Devem ser inicializados antes dos testes. Para instruções, veja o [readme do repositório original](original_repo_readme.md).
 

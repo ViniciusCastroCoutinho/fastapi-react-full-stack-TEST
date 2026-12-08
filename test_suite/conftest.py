@@ -58,7 +58,7 @@ def without_users():
 
     for user in response.json():
         requests.delete(
-            url=backend_url + f"/api/users/{user.get("id")}",
+            url=backend_url + f"/api/users/{user.get('id')}",
         )
 
 @pytest.fixture
