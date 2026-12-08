@@ -7,7 +7,7 @@ pip install -r requirements.txt
 ```
 
 ## Backend e Frontend
-Devem ser inicializados antes dos testes. Para instruções, veja o [readme do repositório original](../original_repo_readme.md).
+Devem ser inicializados antes dos testes. Para instruções, veja o [readme do repositório original](original_repo_readme.md).
 
 ## Testes de UI
 ```bash
@@ -39,7 +39,7 @@ Tirada [dessa planilha](https://docs.google.com/spreadsheets/d/1nJE0d9C85uBf29PH
 | test_api_list_empty_users | Novo caso | API | Listagem de Usuários | Mesmo teste que CT06, mas por API em vez de UI |
 
 ## Evidência de Execução
-![evidencia_de_execução.png](evidencia_de_execu%C3%A7%C3%A3o.png)
+![evidencia.png](test_suite/evidencia.png)
 
 | Name                                         |    Stmts |     Miss |   Cover |
 |--------------------------------------------- | -------: | -------: | ------: |
@@ -57,6 +57,6 @@ Tirada [dessa planilha](https://docs.google.com/spreadsheets/d/1nJE0d9C85uBf29PH
 ## Extras
 
 ### Pipeline de CI/CD
-A cada push na master, [este workflow](../.github/workflows/python-app.yml) é executado. Ele roda o pytest para verificar se algum teste quebrou.  
+A cada push na master, [este workflow](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml) é executado. Ele roda o pytest para verificar se algum teste quebrou.  
 Status:  
 [![Pytest](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml/badge.svg)](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml)
