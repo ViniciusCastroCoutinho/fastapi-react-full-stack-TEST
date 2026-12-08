@@ -1,5 +1,9 @@
 # Testes
 Todos os comandos devem ser executados dentro do diretório test_suite.
+```bash
+cd test_suite
+```
+
 ## Instalação
 
 ```bash
