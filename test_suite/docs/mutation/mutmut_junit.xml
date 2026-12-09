@@ -1,0 +1,258 @@
+<?xml version="1.0" ?>
+<testsuites disabled="0" errors="0" failures="10" tests="44" time="0.0">
+	<testsuite disabled="0" errors="0" failures="10" name="mutmut" skipped="0" tests="44" time="0">
+		<testcase name="Mutant #1" file="backend/routers/users.py" line="39">
+			<system-out>router = APIRouter()</system-out>
+		</testcase>
+		<testcase name="Mutant #2" file="backend/routers/users.py" line="54">
+			<system-out>@router.get("/", response_model=list[User])</system-out>
+		</testcase>
+		<testcase name="Mutant #3" file="backend/routers/users.py" line="54">
+			<system-out>@router.get("/", response_model=list[User])</system-out>
+		</testcase>
+		<testcase name="Mutant #4" file="backend/routers/users.py" line="71">
+			<system-out>@router.get("/{user_id}", response_model=User)</system-out>
+		</testcase>
+		<testcase name="Mutant #5" file="backend/routers/users.py" line="71">
+			<system-out>@router.get("/{user_id}", response_model=User)</system-out>
+		</testcase>
+		<testcase name="Mutant #6" file="backend/routers/users.py" line="74">
+			<system-out>    if user_id not in db.users_db:</system-out>
+		</testcase>
+		<testcase name="Mutant #7" file="backend/routers/users.py" line="77">
+			<system-out>        raise HTTPException(status_code=404, detail="User not found")</system-out>
+		</testcase>
+		<testcase name="Mutant #8" file="backend/routers/users.py" line="77">
+			<system-out>        raise HTTPException(status_code=404, detail="User not found")</system-out>
+		</testcase>
+		<testcase name="Mutant #9" file="backend/routers/users.py" line="96">
+			<system-out>@router.post("/", response_model=User, status_code=201)</system-out>
+		</testcase>
+		<testcase name="Mutant #10" file="backend/routers/users.py" line="96">
+			<system-out>@router.post("/", response_model=User, status_code=201)</system-out>
+		</testcase>
+		<testcase name="Mutant #11" file="backend/routers/users.py" line="96">
+			<system-out>@router.post("/", response_model=User, status_code=201)</system-out>
+		</testcase>
+		<testcase name="Mutant #12" file="backend/routers/users.py" line="98">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -95,7 +95,7 @@
+ #   422 Unprocessable Entity - Validation failed (bad email, missing fields)
+ @router.post("/", response_model=User, status_code=201)
+ def create_user(user: UserCreate):
+-    print("=" * 50)
++    print("XX=XX" * 50)
+     print("5. BACKEND: create_user() endpoint hit")
+     print(f"   Received data: {user}")
+     print(f"   Will assign ID: {db.user_id_counter}")
+</failure>
+			<system-out>    print("=" * 50)</system-out>
+		</testcase>
+		<testcase name="Mutant #13" file="backend/routers/users.py" line="98">
+			<system-out>    print("=" * 50)</system-out>
+		</testcase>
+		<testcase name="Mutant #14" file="backend/routers/users.py" line="98">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -95,7 +95,7 @@
+ #   422 Unprocessable Entity - Validation failed (bad email, missing fields)
+ @router.post("/", response_model=User, status_code=201)
+ def create_user(user: UserCreate):
+-    print("=" * 50)
++    print("=" * 51)
+     print("5. BACKEND: create_user() endpoint hit")
+     print(f"   Received data: {user}")
+     print(f"   Will assign ID: {db.user_id_counter}")
+</failure>
+			<system-out>    print("=" * 50)</system-out>
+		</testcase>
+		<testcase name="Mutant #15" file="backend/routers/users.py" line="99">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -96,7 +96,7 @@
+ @router.post("/", response_model=User, status_code=201)
+ def create_user(user: UserCreate):
+     print("=" * 50)
+-    print("5. BACKEND: create_user() endpoint hit")
++    print("XX5. BACKEND: create_user() endpoint hitXX")
+     print(f"   Received data: {user}")
+     print(f"   Will assign ID: {db.user_id_counter}")
+     # Access the global counter to assign new ID
+</failure>
+			<system-out>    print("5. BACKEND: create_user() endpoint hit")</system-out>
+		</testcase>
+		<testcase name="Mutant #16" file="backend/routers/users.py" line="100">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -97,7 +97,7 @@
+ def create_user(user: UserCreate):
+     print("=" * 50)
+     print("5. BACKEND: create_user() endpoint hit")
+-    print(f"   Received data: {user}")
++    print(f"XX   Received data: {user}XX")
+     print(f"   Will assign ID: {db.user_id_counter}")
+     # Access the global counter to assign new ID
+     # In SQL: INSERT INTO users (name, email) VALUES (...) RETURNING id
+</failure>
+			<system-out>    print(f"   Received data: {user}")</system-out>
+		</testcase>
+		<testcase name="Mutant #17" file="backend/routers/users.py" line="101">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -98,7 +98,7 @@
+     print("=" * 50)
+     print("5. BACKEND: create_user() endpoint hit")
+     print(f"   Received data: {user}")
+-    print(f"   Will assign ID: {db.user_id_counter}")
++    print(f"XX   Will assign ID: {db.user_id_counter}XX")
+     # Access the global counter to assign new ID
+     # In SQL: INSERT INTO users (name, email) VALUES (...) RETURNING id
+     global user_id_counter  # Needed to modify module-level variable
+</failure>
+			<system-out>    print(f"   Will assign ID: {db.user_id_counter}")</system-out>
+		</testcase>
+		<testcase name="Mutant #18" file="backend/routers/users.py" line="109">
+			<system-out>    new_user = {"id": db.user_id_counter, **user.model_dump()}</system-out>
+		</testcase>
+		<testcase name="Mutant #19" file="backend/routers/users.py" line="109">
+			<system-out>    new_user = {"id": db.user_id_counter, **user.model_dump()}</system-out>
+		</testcase>
+		<testcase name="Mutant #20" file="backend/routers/users.py" line="109">
+			<system-out>    new_user = {"id": db.user_id_counter, **user.model_dump()}</system-out>
+		</testcase>
+		<testcase name="Mutant #21" file="backend/routers/users.py" line="110">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -107,7 +107,7 @@
+     # user.dict() converts Pydantic model to dictionary
+     # ** unpacks: {"name": "John", "email": "john@example.com"}
+     new_user = {"id": db.user_id_counter, **user.model_dump()}
+-    print(f"6. BACKEND: Created user dict: {new_user}")
++    print(f"XX6. BACKEND: Created user dict: {new_user}XX")
+ 
+     # Store in "database"
+     db.users_db[db.user_id_counter] = new_user
+</failure>
+			<system-out>    print(f"6. BACKEND: Created user dict: {new_user}")</system-out>
+		</testcase>
+		<testcase name="Mutant #22" file="backend/routers/users.py" line="113">
+			<system-out>    db.users_db[db.user_id_counter] = new_user</system-out>
+		</testcase>
+		<testcase name="Mutant #23" file="backend/routers/users.py" line="114">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -111,7 +111,7 @@
+ 
+     # Store in "database"
+     db.users_db[db.user_id_counter] = new_user
+-    print(f"7. BACKEND: Stored in database. DB now has {len(db.users_db)} user(s)")
++    print(f"XX7. BACKEND: Stored in database. DB now has {len(db.users_db)} user(s)XX")
+ 
+     # Increment for next user
+     db.user_id_counter += 1
+</failure>
+			<system-out>    print(f"7. BACKEND: Stored in database. DB now has {len(db.users_db)} user(s)")</system-out>
+		</testcase>
+		<testcase name="Mutant #24" file="backend/routers/users.py" line="117">
+			<system-out>    db.user_id_counter += 1</system-out>
+		</testcase>
+		<testcase name="Mutant #25" file="backend/routers/users.py" line="117">
+			<system-out>    db.user_id_counter += 1</system-out>
+		</testcase>
+		<testcase name="Mutant #26" file="backend/routers/users.py" line="117">
+			<system-out>    db.user_id_counter += 1</system-out>
+		</testcase>
+		<testcase name="Mutant #27" file="backend/routers/users.py" line="120">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -117,7 +117,7 @@
+     db.user_id_counter += 1
+ 
+     # Return created user (with ID) - frontend uses this to update UI
+-    print(f"8. BACKEND: Returning new_user to frontend")
++    print(f"XX8. BACKEND: Returning new_user to frontendXX")
+     print("=" * 50)
+     return new_user
+ 
+</failure>
+			<system-out>    print(f"8. BACKEND: Returning new_user to frontend")</system-out>
+		</testcase>
+		<testcase name="Mutant #28" file="backend/routers/users.py" line="121">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -118,7 +118,7 @@
+ 
+     # Return created user (with ID) - frontend uses this to update UI
+     print(f"8. BACKEND: Returning new_user to frontend")
+-    print("=" * 50)
++    print("XX=XX" * 50)
+     return new_user
+ 
+ 
+</failure>
+			<system-out>    print("=" * 50)</system-out>
+		</testcase>
+		<testcase name="Mutant #29" file="backend/routers/users.py" line="121">
+			<system-out>    print("=" * 50)</system-out>
+		</testcase>
+		<testcase name="Mutant #30" file="backend/routers/users.py" line="121">
+			<failure type="failure" message="bad_survived">--- backend/routers/users.py
++++ backend/routers/users.py
+@@ -118,7 +118,7 @@
+ 
+     # Return created user (with ID) - frontend uses this to update UI
+     print(f"8. BACKEND: Returning new_user to frontend")
+-    print("=" * 50)
++    print("=" * 51)
+     return new_user
+ 
+ 
+</failure>
+			<system-out>    print("=" * 50)</system-out>
+		</testcase>
+		<testcase name="Mutant #31" file="backend/routers/users.py" line="138">
+			<system-out>@router.put("/{user_id}", response_model=User)</system-out>
+		</testcase>
+		<testcase name="Mutant #32" file="backend/routers/users.py" line="138">
+			<system-out>@router.put("/{user_id}", response_model=User)</system-out>
+		</testcase>
+		<testcase name="Mutant #33" file="backend/routers/users.py" line="141">
+			<system-out>    if user_id not in db.users_db:</system-out>
+		</testcase>
+		<testcase name="Mutant #34" file="backend/routers/users.py" line="142">
+			<system-out>        raise HTTPException(status_code=404, detail="User not found")</system-out>
+		</testcase>
+		<testcase name="Mutant #35" file="backend/routers/users.py" line="142">
+			<system-out>        raise HTTPException(status_code=404, detail="User not found")</system-out>
+		</testcase>
+		<testcase name="Mutant #36" file="backend/routers/users.py" line="146">
+			<system-out>    db.users_db[user_id] = {"id": user_id, **user.model_dump()}</system-out>
+		</testcase>
+		<testcase name="Mutant #37" file="backend/routers/users.py" line="146">
+			<system-out>    db.users_db[user_id] = {"id": user_id, **user.model_dump()}</system-out>
+		</testcase>
+		<testcase name="Mutant #38" file="backend/routers/users.py" line="146">
+			<system-out>    db.users_db[user_id] = {"id": user_id, **user.model_dump()}</system-out>
+		</testcase>
+		<testcase name="Mutant #39" file="backend/routers/users.py" line="163">
+			<system-out>@router.delete("/{user_id}", status_code=204)</system-out>
+		</testcase>
+		<testcase name="Mutant #40" file="backend/routers/users.py" line="163">
+			<system-out>@router.delete("/{user_id}", status_code=204)</system-out>
+		</testcase>
+		<testcase name="Mutant #41" file="backend/routers/users.py" line="163">
+			<system-out>@router.delete("/{user_id}", status_code=204)</system-out>
+		</testcase>
+		<testcase name="Mutant #42" file="backend/routers/users.py" line="165">
+			<system-out>    if user_id not in db.users_db:</system-out>
+		</testcase>
+		<testcase name="Mutant #43" file="backend/routers/users.py" line="166">
+			<system-out>        raise HTTPException(status_code=404, detail="User not found")</system-out>
+		</testcase>
+		<testcase name="Mutant #44" file="backend/routers/users.py" line="166">
+			<system-out>        raise HTTPException(status_code=404, detail="User not found")</system-out>
+		</testcase>
+	</testsuite>
+</testsuites>
+

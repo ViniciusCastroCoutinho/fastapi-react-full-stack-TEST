@@ -19,6 +19,7 @@ Para executar somente os testes unitários:
 
 ```bash
 pytest -m unit
+```
 
 ## Backend e Frontend
 Devem ser inicializados antes dos testes. Para instruções, veja o [readme do repositório original](original_repo_readme.md).
@@ -71,9 +72,40 @@ Tirada [dessa planilha](https://docs.google.com/spreadsheets/d/1nJE0d9C85uBf29PH
 ## Extras
 
 ### Pipeline de CI/CD
-A cada push na master, [este workflow](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml) é executado. Ele roda o pytest para verificar se algum teste quebrou.  
+A cada push e a cada pull request na branch `main`, [este workflow](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml) ([`.github/workflows/python-app.yml`](.github/workflows/python-app.yml)) é executado no GitHub Actions. Ele instala as dependências, sobe o backend (FastAPI) e o frontend (Vite) e roda o `pytest` com todas as suítes: unidade, UI (Selenium) e API. Se algum teste falha, o run falha e o badge fica vermelho.  
 Status:  
 [![Pytest](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml/badge.svg)](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml)
+
+### Mocks ou stubs
+Os testes do cliente HTTP `UsersApi` ([`test_tdd_users_api.py`](test_suite/tests_unit/test_tdd_users_api.py)) isolam a dependência externa `requests`, ou seja, a rede e o backend. Com `unittest.mock.patch("support.users_api.requests")`, o módulo inteiro é substituído por um `MagicMock`:
+
+- Nenhuma requisição HTTP real é feita, então esses testes rodam sem o backend.
+- Os testes verificam a **interação** com a dependência: método HTTP, URL e corpo JSON (`http.post.assert_called_once_with(...)`).
+- Em `test_delete_all_removes_every_listed_user`, o mock funciona como **stub**: `http.get.return_value.json.return_value` devolve uma lista fixa de usuários, e o teste confere que `delete_all()` chama `DELETE` para cada um.
+
+```python
+@pytest.fixture
+def http():
+    with patch("support.users_api.requests") as mock_requests:
+        yield mock_requests
+```
+
+### Mutation testing
+Ferramenta: **mutmut 2.5.1**, aplicada a [`backend/routers/users.py`](backend/routers/users.py) (os 5 endpoints CRUD) com as suítes de unidade e de API in-process.
+
+| Mutantes | Mortos | Sobreviventes | **Score** |
+| :---: | :---: | :---: | :---: |
+| 44 | 34 | 10 | **77,3%** |
+
+Os 10 sobreviventes ficam nos `print()` de depuração de `create_user()`, que não alteram a resposta da API. Sem eles, os testes mataram 34 de 34 (100%) dos mutantes que alteram comportamento. A análise completa e os relatórios (log, JUnit XML e HTML) estão em [`test_suite/docs/mutation`](test_suite/docs/mutation/README.md).
+
+Para executar (na **raiz** do repositório; a configuração fica em [`setup.cfg`](setup.cfg)):
+
+```bash
+pip install -r test_suite/requirements.txt -r test_suite/mutation/requirements.txt
+mutmut run
+mutmut results
+```
 
 ### Testes de unidade
 Suíte em pytest em [`test_suite/tests_unit`](test_suite/tests_unit), cobrindo 4 módulos do backend (sem subir servidor), além dos módulos de apoio testados no TDD (abaixo):

@@ -1,0 +1,12 @@
+To apply a mutant on disk:
+    mutmut apply <id>
+
+To show a mutant:
+    mutmut show <id>
+
+
+Survived 🙁 (10)
+
+---- backend/routers/users.py (10) ----
+
+12, 14-17, 21, 23, 27-28, 30
