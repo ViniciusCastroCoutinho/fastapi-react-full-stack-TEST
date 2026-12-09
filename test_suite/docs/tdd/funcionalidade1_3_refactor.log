@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite/.venv/bin/python
+rootdir: /home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0, env-1.9.1
+collecting ... collected 28 items
+
+tests_unit/test_database.py::test_database_starts_empty PASSED           [  3%]
+tests_unit/test_database.py::test_database_counter_starts_at_one PASSED  [  7%]
+tests_unit/test_database.py::test_database_is_a_dict_keyed_by_id PASSED  [ 10%]
+tests_unit/test_main.py::test_app_registers_users_routes PASSED          [ 14%]
+tests_unit/test_main.py::test_app_users_routes_methods PASSED            [ 17%]
+tests_unit/test_main.py::test_app_has_cors_middleware PASSED             [ 21%]
+tests_unit/test_models.py::test_user_create_valid PASSED                 [ 25%]
+tests_unit/test_models.py::test_user_create_invalid_email PASSED         [ 28%]
+tests_unit/test_models.py::test_user_create_missing_field PASSED         [ 32%]
+tests_unit/test_models.py::test_user_create_has_no_id PASSED             [ 35%]
+tests_unit/test_models.py::test_user_valid PASSED                        [ 39%]
+tests_unit/test_models.py::test_user_inherits_user_create PASSED         [ 42%]
+tests_unit/test_models.py::test_user_requires_id PASSED                  [ 46%]
+tests_unit/test_models.py::test_user_invalid_id_type PASSED              [ 50%]
+tests_unit/test_tdd_user_factory.py::test_make_user_returns_name_and_email PASSED [ 53%]
+tests_unit/test_tdd_user_factory.py::test_make_user_is_accepted_by_api_model PASSED [ 57%]
+tests_unit/test_tdd_user_factory.py::test_make_user_generates_unique_data PASSED [ 60%]
+tests_unit/test_tdd_user_factory.py::test_make_user_allows_overriding_fields PASSED [ 64%]
+tests_unit/test_user.py::test_get_users_empty_database PASSED            [ 67%]
+tests_unit/test_user.py::test_get_users_returns_all_users PASSED         [ 71%]
+tests_unit/test_user.py::test_get_user_existing PASSED                   [ 75%]
+tests_unit/test_user.py::test_get_user_not_found PASSED                  [ 78%]
+tests_unit/test_user.py::test_create_user PASSED                         [ 82%]
+tests_unit/test_user.py::test_create_user_increments_id PASSED           [ 85%]
+tests_unit/test_user.py::test_update_user PASSED                         [ 89%]
+tests_unit/test_user.py::test_update_user_not_found PASSED               [ 92%]
+tests_unit/test_user.py::test_delete_user PASSED                         [ 96%]
+tests_unit/test_user.py::test_delete_user_not_found PASSED               [100%]
+
+============================== 28 passed in 0.18s ==============================

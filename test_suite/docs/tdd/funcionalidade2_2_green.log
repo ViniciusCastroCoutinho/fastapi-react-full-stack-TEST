@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite/.venv/bin/python
+rootdir: /home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0, env-1.9.1
+collecting ... collected 7 items
+
+tests_unit/test_tdd_users_api.py::test_base_url_trailing_slash_is_normalized PASSED [ 14%]
+tests_unit/test_tdd_users_api.py::test_list_uses_get PASSED              [ 28%]
+tests_unit/test_tdd_users_api.py::test_get_uses_user_url PASSED          [ 42%]
+tests_unit/test_tdd_users_api.py::test_create_posts_json PASSED          [ 57%]
+tests_unit/test_tdd_users_api.py::test_update_puts_json PASSED           [ 71%]
+tests_unit/test_tdd_users_api.py::test_delete_uses_delete PASSED         [ 85%]
+tests_unit/test_tdd_users_api.py::test_delete_all_removes_every_listed_user PASSED [100%]
+
+============================== 7 passed in 0.02s ===============================

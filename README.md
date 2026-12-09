@@ -74,3 +74,43 @@ Tirada [dessa planilha](https://docs.google.com/spreadsheets/d/1nJE0d9C85uBf29PH
 A cada push na master, [este workflow](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml) é executado. Ele roda o pytest para verificar se algum teste quebrou.  
 Status:  
 [![Pytest](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml/badge.svg)](https://github.com/ViniciusCastroCoutinho/fastapi-react-full-stack-TEST/actions/workflows/python-app.yml)
+
+### Testes de unidade
+Suíte em pytest em [`test_suite/tests_unit`](test_suite/tests_unit), cobrindo 4 módulos do backend (sem subir servidor), além dos módulos de apoio testados no TDD (abaixo):
+
+| Arquivo de teste | Módulo/classe testado |
+| :--- | :--- |
+| [`test_user.py`](test_suite/tests_unit/test_user.py) | `routers/users.py` (funções CRUD) |
+| [`test_models.py`](test_suite/tests_unit/test_models.py) | `models.py` (classes `UserCreate` e `User`) |
+| [`test_database.py`](test_suite/tests_unit/test_database.py) | `database.py` |
+| [`test_main.py`](test_suite/tests_unit/test_main.py) | `main.py` (rotas e CORS) |
+
+```bash
+pytest -m unit
+```
+
+### TDD
+Duas funcionalidades de apoio à automação de testes, em [`test_suite/support`](test_suite/support), foram feitas com o ciclo red-green-refactor. A aplicação (backend, frontend e mobile) não foi alterada. A saída do pytest em cada fase está em [`test_suite/docs/tdd`](test_suite/docs/tdd):
+
+| Funcionalidade | Teste | Red | Green | Refactor |
+| :--- | :--- | :---: | :---: | :---: |
+| `make_user()`: fábrica de dados de usuário únicos e válidos | [`test_tdd_user_factory.py`](test_suite/tests_unit/test_tdd_user_factory.py) | [log](test_suite/docs/tdd/funcionalidade1_1_red.log) | [log](test_suite/docs/tdd/funcionalidade1_2_green.log) | [log](test_suite/docs/tdd/funcionalidade1_3_refactor.log) |
+| `UsersApi`: cliente HTTP da API de usuários | [`test_tdd_users_api.py`](test_suite/tests_unit/test_tdd_users_api.py) | [log](test_suite/docs/tdd/funcionalidade2_1_red.log) | [log](test_suite/docs/tdd/funcionalidade2_2_green.log) | [log](test_suite/docs/tdd/funcionalidade2_3_refactor.log) |
+
+- **Funcionalidade 1:** red: o módulo ainda não existia. Green: nome e e-mail aleatórios. Refactor: um contador sequencial garante a unicidade (antes ela dependia da sorte) e a geração aleatória virou a função `_random_text()`.
+- **Funcionalidade 2:** red: o módulo ainda não existia. Green: um método por operação, cada um montando a URL. Refactor: a URL passou a ser montada uma vez só no construtor e em `_item_url()`. Os testes usam `unittest.mock` no lugar do `requests`, então não precisam do backend rodando.
+
+Em cada refactor, toda a suíte de unidade foi executada de novo, sem regressões.
+
+### Cobertura de código
+Relatório do coverage.py (via pytest-cov) dos módulos testados pela suíte de unidade (backend e `test_suite/support`): **100% de linhas e de branches** (mínimo exigido: 70%).
+
+- Relatório HTML: [`test_suite/docs/coverage_html/index.html`](test_suite/docs/coverage_html/index.html)
+- Relatório XML: [`test_suite/docs/coverage.xml`](test_suite/docs/coverage.xml)
+- Saída do terminal: [`test_suite/docs/coverage_unit.log`](test_suite/docs/coverage_unit.log)
+
+Para gerar de novo (dentro de `test_suite`):
+
+```bash
+pytest -m unit -o addopts="-v" --cov=../backend --cov=support --cov-branch --cov-report=term-missing --cov-report=html:docs/coverage_html
+```

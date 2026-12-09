@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite/.venv/bin/python
+rootdir: /home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0, env-1.9.1
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests_unit/test_tdd_users_api.py _______________
+ImportError while importing test module '/home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite/tests_unit/test_tdd_users_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests_unit/test_tdd_users_api.py:18: in <module>
+    from support.users_api import UsersApi
+E   ModuleNotFoundError: No module named 'support.users_api'
+=========================== short test summary info ============================
+ERROR tests_unit/test_tdd_users_api.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.08s ===============================

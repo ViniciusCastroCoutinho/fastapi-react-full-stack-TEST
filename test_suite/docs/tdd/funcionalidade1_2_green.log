@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite/.venv/bin/python
+rootdir: /home/matheus/Documents/fastapi-react-full-stack-TEST/test_suite
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0, env-1.9.1
+collecting ... collected 4 items
+
+tests_unit/test_tdd_user_factory.py::test_make_user_returns_name_and_email PASSED [ 25%]
+tests_unit/test_tdd_user_factory.py::test_make_user_is_accepted_by_api_model PASSED [ 50%]
+tests_unit/test_tdd_user_factory.py::test_make_user_generates_unique_data PASSED [ 75%]
+tests_unit/test_tdd_user_factory.py::test_make_user_allows_overriding_fields PASSED [100%]
+
+============================== 4 passed in 0.07s ===============================
